@@ -9,8 +9,12 @@
   --bg: #faf7f2;
   --surface: #ffffff;
   --ink: #16181d;
+  /* turunan otomatis dari warna teks + latar, jadi tetap serasi di palet apa pun.
+     Angka 14% dan 70% diuji di check.mjs (kontras teks abu minimal 4.5). */
   --muted: #5d626c;
+  --muted: color-mix(in srgb, var(--ink) 70%, var(--bg));
   --line: #e7e1d7;
+  --line: color-mix(in srgb, var(--ink) 14%, var(--bg));
   --radius: 18px;
   --wrap: 1120px;
   --shadow: 0 1px 2px rgba(22, 24, 29, .05), 0 12px 32px -12px rgba(22, 24, 29, .12);

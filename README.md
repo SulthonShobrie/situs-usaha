@@ -16,11 +16,36 @@ check.mjs         pemeriksa isi sebelum situs dipasang
 
 ## Pakai (3 menit)
 
-1. Buka `assets/config.js`, ganti `nama`, `whatsapp` (`628...`), `email`, `alamat`, `jam`, `warna`.
+1. Buka `assets/config.js`, ganti `nama`, `whatsapp` (`628...`), `email`, `alamat`, `jam`, lalu pilih `palet`.
 2. Buka `index.html`, ikuti penanda `GANTI` (ada di komentar HTML) — judul, layanan, harga, testimoni, FAQ.
 3. Ganti kotak `.photo` dengan foto asli: `<img src="assets/foto-1.jpg" alt="deskripsi foto">`.
 4. Jalankan `node check.mjs` — harus `LULUS`.
 5. Buka `index.html` di browser. Selesai.
+
+## Warna
+
+Di `assets/config.js` ada dua baris saja: `palet` dan tabel `PALET`.
+
+Pilih satu nama: `terakota`, `nila`, `hutan`, `kopi`, `teal`, `mawar`.
+
+| Palet | Brand | Latar | Teks | Cocok untuk |
+|---|---|---|---|---|
+| terakota | `#a8391c` | `#faf7f2` | `#16181d` | bengkel, properti, umum |
+| nila | `#3f72af` | `#f9f7f7` | `#112d4e` | sekolah, jasa profesional, IT |
+| hutan | `#395b64` | `#e7f6f2` | `#2c3333` | klinik, kesehatan, tanaman |
+| kopi | `#664343` | `#fff0d1` | `#3b3030` | kafe, katering, kuliner |
+| teal | `#135d66` | `#e3fef7` | `#003c43` | travel, wisata, jasa kreatif |
+| mawar | `#b03052` | `#ebe8db` | `#3d0301` | salon, kecantikan, butik |
+
+Warna-warna ini disaring dari palet populer [colorhunt.co](https://colorhunt.co/palettes/popular)
+dan hanya yang lolos kontras WCAG AA yang dipertahankan.
+
+Mau warna sendiri? Isi `warna` (brand), `warnaLatar`, `warnaTeks` — kosongkan yang tidak diubah.
+Latar, garis, teks abu, dan versi gelap brand semuanya diturunkan otomatis dari tiga warna itu,
+jadi tidak ada yang perlu disetel manual.
+
+Setelah mengubah warna, jalankan `node check.mjs`. Pemeriksa itu menghitung kontras tiap palet
+dan menolak kombinasi yang bikin teks susah dibaca.
 
 ## Deploy gratis (GitHub Pages)
 

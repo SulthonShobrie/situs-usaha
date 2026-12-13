@@ -21,7 +21,23 @@ window.SITUS = {
   instagram: "https://instagram.com/namausaha",
   tiktok: "",
 
-  // Warna. Ganti 1 nilai ini, seluruh situs ikut menyesuaikan.
-  // Rekomendasi: warna tua/pekat supaya teks putih di tombol tetap terbaca.
-  warna: "#a8391c",
+  /* ---------------- WARNA ----------------
+     Palet di bawah diambil dari colorhunt.co (yang populer dan lolos
+     uji kontras teks). Pilih satu dengan menulis namanya di `palet`. */
+  palet: "terakota",               // terakota | nila | hutan | kopi | teal | mawar
+
+  // Isi tabel ini boleh diubah hexnya kalau mau warna sendiri.
+  PALET: {
+    terakota: { brand: "#a8391c", latar: "#faf7f2", teks: "#16181d" },
+    nila:     { brand: "#3f72af", latar: "#f9f7f7", teks: "#112d4e" },
+    hutan:    { brand: "#395b64", latar: "#e7f6f2", teks: "#2c3333" },
+    kopi:     { brand: "#664343", latar: "#fff0d1", teks: "#3b3030" },
+    teal:     { brand: "#135d66", latar: "#e3fef7", teks: "#003c43" },
+    mawar:    { brand: "#b03052", latar: "#ebe8db", teks: "#3d0301" },
+  },
+
+  // Timpa manual tanpa mengubah palet. Kosong = ikut palet di atas.
+  warna: "",                       // contoh: "#1f6f5c"
+  warnaLatar: "",
+  warnaTeks: "",
 };

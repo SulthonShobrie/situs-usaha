@@ -16,11 +16,19 @@
     return 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2];
   }
 
-  if (/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(c.warna || "")) {
-    root.style.setProperty("--brand", c.warna);
-    // teks di atas tombol: putih atau hitam, dipilih otomatis
-    root.style.setProperty("--on-brand", luminance(c.warna) > 0.5 ? "#16181d" : "#ffffff");
+  /* ---------- palet ---------- */
+  var hex = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i;
+  var p = (c.PALET && (c.PALET[c.palet] || c.PALET.terakota)) || {};
+  var brand = hex.test(c.warna || "") ? c.warna : p.brand;
+  var latar = hex.test(c.warnaLatar || "") ? c.warnaLatar : p.latar;
+  var teks = hex.test(c.warnaTeks || "") ? c.warnaTeks : p.teks;
+
+  if (hex.test(brand || "")) {
+    root.style.setProperty("--brand", brand);
+    root.style.setProperty("--on-brand", luminance(brand) > 0.5 ? (hex.test(teks || "") ? teks : "#16181d") : "#ffffff");
   }
+  if (hex.test(latar || "")) root.style.setProperty("--bg", latar);
+  if (hex.test(teks || "")) root.style.setProperty("--ink", teks);
 
   /* ---------- judul tab ---------- */
   document.title = c.nama + (c.tagline ? " — " + c.tagline : "");
