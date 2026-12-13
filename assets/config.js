@@ -24,7 +24,7 @@ window.SITUS = {
   /* ---------------- WARNA ----------------
      Palet di bawah diambil dari colorhunt.co (yang populer dan lolos
      uji kontras teks). Pilih satu dengan menulis namanya di `palet`. */
-  palet: "terakota",               // terakota | nila | hutan | kopi | teal | mawar
+  palet: "kopi",                   // terakota | nila | hutan | kopi | teal | mawar
 
   // Isi tabel ini boleh diubah hexnya kalau mau warna sendiri.
   PALET: {
