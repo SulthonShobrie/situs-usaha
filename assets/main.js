@@ -30,7 +30,6 @@
     "[data-brand-name]": c.nama,
     "[data-brand-mark]": c.singkatan || (c.nama || "?").trim().charAt(0),
     "[data-tagline]": c.tagline,
-    "[data-email]": c.email,
     "[data-alamat]": c.alamat,
     "[data-jam]": c.jam,
     "[data-year]": new Date().getFullYear()
@@ -40,9 +39,14 @@
       el.textContent = fill[sel];
     });
   });
+  /* data-email = tampilkan alamatnya; data-email-href = hanya pasang tautan */
   if (c.email) {
     document.querySelectorAll("[data-email]").forEach(function (el) {
+      el.textContent = c.email;
       if (el.tagName === "A") el.href = "mailto:" + c.email;
+    });
+    document.querySelectorAll("[data-email-href]").forEach(function (el) {
+      el.href = "mailto:" + c.email;
     });
   }
 
@@ -52,7 +56,8 @@
     var link = "https://wa.me/" + wa + (c.waPesan ? "?text=" + encodeURIComponent(c.waPesan) : "");
     document.querySelectorAll("[data-wa]").forEach(function (el) { el.href = link; });
     document.querySelectorAll("[data-wa-text]").forEach(function (el) {
-      el.textContent = "+" + wa.replace(/^(\d{2})(\d{3})(\d{3,4})(\d{3,5})$/, "$1 $2-$3-$4");
+      var rapi = wa.replace(/^(\d{2})(\d{3})(\d{3,4})(\d{3,5})$/, "$1 $2-$3-$4");
+      el.textContent = "+" + (rapi === wa ? wa : rapi);
     });
   }
 
@@ -61,7 +66,7 @@
   ["instagram", "tiktok"].forEach(function (k) {
     document.querySelectorAll("[data-" + k + "]").forEach(function (el) {
       if (c[k]) el.href = c[k];
-      else el.remove();
+      else (el.closest("li") || el).remove();
     });
   });
 
@@ -86,6 +91,8 @@
   if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) {
     items.forEach(function (el) { el.classList.add("in"); });
   } else {
+    // kelas baru dipasang di sini, jadi kalau JS gagal isi situs tetap terbaca
+    document.documentElement.classList.add("js-reveal");
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (en.isIntersecting) {
