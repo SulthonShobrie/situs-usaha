@@ -28,6 +28,7 @@ if (!browser) {
   console.error("Chrome/Edge/Brave tidak ditemukan. Set CHROME_PATH ke path browser.");
   process.exit(2);
 }
+console.log(`browser: ${browser}`);
 
 const profil = await mkdtemp(join(tmpdir(), "tes-browser-"));
 const proses = spawn(browser, [
