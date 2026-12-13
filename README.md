@@ -1,81 +1,92 @@
-# Situs Usaha — template website 1 halaman
+# Situs Usaha — template website satu halaman
 
-Satu halaman, tanpa build step, tanpa database, tanpa biaya hosting.
-Dijual ke UMKM, sekolah, klinik, bengkel, travel, jasa — tinggal ganti identitas.
+Website profil usaha yang bisa diganti identitasnya lewat **satu file**, tanpa build step,
+tanpa database, tanpa biaya hosting. Dibuat sebagai proyek portofolio.
 
-## Isi
+**Demo langsung:** https://sulthonshobrie.github.io/situs-usaha/
+
+![Pratinjau halaman](preview.png)
+
+## Masalah yang diselesaikan
+
+Banyak usaha kecil di Indonesia belum punya website karena dua hal: jasa pembuatan mahal, dan
+template yang ada terlalu ribet untuk diedit sendiri. Proyek ini mencoba jalur tengah — satu file
+statis yang bisa di-host gratis di GitHub Pages, dan satu file config untuk nama, nomor WhatsApp,
+alamat, serta warna.
+
+## Fitur
+
+- **White-label lewat `assets/config.js`** — nama, inisial logo, tagline, WhatsApp + pesan
+  otomatis, email, alamat, jam buka, peta, Instagram/TikTok.
+- **6 palet warna** hasil saringan palet populer [Color Hunt](https://colorhunt.co/palettes/popular),
+  hanya yang lolos kontras WCAG AA. Garis, teks abu, dan versi gelap aksen diturunkan otomatis,
+  jadi tidak ada warna yang perlu disetel manual saat palet diganti.
+- **Tanpa dependensi** — tanpa framework, tanpa font dari CDN, tanpa `npm install`.
+- **Aksesibilitas** — tautan lompat, `aria-expanded` pada menu, fokus terlihat, dukungan
+  `prefers-reduced-motion`, dan kontras teks diuji.
+- **Tahan JS gagal** — animasi masuk hanya aktif setelah JS siap; kalau JS mati, seluruh isi
+  tetap terbaca.
+- Semua tombol kontak mengarah ke `wa.me` dengan pesan yang sudah terisi.
+
+## Keputusan teknis
+
+| Pilihan | Alasan |
+|---|---|
+| HTML + CSS + JS statis | Bisa dibuka langsung dari file, gratis di GitHub Pages, pembeli/pengguna awam bisa mengedit |
+| Konten di HTML, bukan dirender JS | Tetap terbaca mesin pencari dan tetap tampil tanpa JS |
+| Satu variabel warna + `color-mix()` | Semua turunan warna konsisten tanpa perlu 5 variabel yang harus disetel |
+| Teks tombol dipilih otomatis (putih/hitam) dari kecerahan warna | Mengganti warna brand tidak pernah menghasilkan teks yang tak terbaca |
+| Tanpa backend | Form kontak server = biaya + titik rusak; WhatsApp sudah jadi jalur kontak yang wajar di sini |
+
+## Pengujian
+
+Dua lapis, keduanya bisa dijalankan sendiri:
+
+```bash
+node check.mjs
+```
+
+Memeriksa: config terisi dan valid, nomor WhatsApp berformat `62…`, tautan jangkar punya tujuan,
+berkas rujukan ada, dan **kontras setiap palet** (teks abu ≥ 4.5:1, teks tombol ≥ 4.5:1).
+Sengaja dibuat bisa gagal — waktu saya uji dengan palet rusak, ia menolak:
 
 ```
-index.html        seluruh isi & teks
-assets/config.js  SATU-SATUNYA file yang wajib diubah (nama, WA, warna, alamat)
-assets/main.js    mesin situs — tidak perlu disentuh
-assets/style.css  tampilan — jarang perlu disentuh
-assets/favicon.svg
-check.mjs         pemeriksa isi sebelum situs dipasang
+palet "kopi": aksen brand kurang terbaca (1.8:1)
 ```
 
-## Pakai (3 menit)
+Lapis kedua, tes di browser sungguhan lewat Chrome DevTools Protocol (skripnya membuka Chrome/Edge/Brave
+sendiri, tanpa dependensi npm):
 
-1. Buka `assets/config.js`, ganti `nama`, `whatsapp` (`628...`), `email`, `alamat`, `jam`, lalu pilih `palet`.
-2. Buka `index.html`, ikuti penanda `GANTI` (ada di komentar HTML) — judul, layanan, harga, testimoni, FAQ.
-3. Ganti kotak `.photo` dengan foto asli: `<img src="assets/foto-1.jpg" alt="deskripsi foto">`.
-4. Jalankan `node check.mjs` — harus `LULUS`.
-5. Buka `index.html` di browser. Selesai.
+```bash
+node test/browser.mjs
+```
 
-## Warna
+29 pemeriksaan: menu HP buka/tutup beserta `aria-expanded`, klik FAQ, jalur `wa.me`, palet benar-benar
+terpakai, kontras yang dirender, tidak ada overflow horizontal di 320–1440px, tidak ada error konsol,
+dan isi tetap terbaca tanpa JS. Hasil terakhir: 29/29 lulus.
 
-Di `assets/config.js` ada dua baris saja: `palet` dan tabel `PALET`.
+## Struktur
 
-Pilih satu nama: `terakota`, `nila`, `hutan`, `kopi`, `teal`, `mawar`.
+```
+index.html        isi halaman
+assets/config.js  identitas, kontak, palet — file yang diedit
+assets/main.js    mesin situs
+assets/style.css  tampilan
+check.mjs         pemeriksa config, tautan, dan kontras
+test/browser.mjs  tes perilaku di browser (tanpa dependensi)
+preview.png       tangkapan layar untuk README
+```
 
-| Palet | Brand | Latar | Teks | Cocok untuk |
-|---|---|---|---|---|
-| terakota | `#a8391c` | `#faf7f2` | `#16181d` | bengkel, properti, umum |
-| nila | `#3f72af` | `#f9f7f7` | `#112d4e` | sekolah, jasa profesional, IT |
-| hutan | `#395b64` | `#e7f6f2` | `#2c3333` | klinik, kesehatan, tanaman |
-| kopi | `#664343` | `#fff0d1` | `#3b3030` | kafe, katering, kuliner |
-| teal | `#135d66` | `#e3fef7` | `#003c43` | travel, wisata, jasa kreatif |
-| mawar | `#b03052` | `#ebe8db` | `#3d0301` | salon, kecantikan, butik |
+## Menjalankan
 
-Warna-warna ini disaring dari palet populer [colorhunt.co](https://colorhunt.co/palettes/popular)
-dan hanya yang lolos kontras WCAG AA yang dipertahankan.
+Buka `index.html` di browser. Itu saja. Untuk situs yang sudah diisi data asli: ubah
+`assets/config.js`, ganti kotak `.photo` dengan `<img src="…" alt="…">`, lalu deploy ke
+GitHub Pages (Settings → Pages → branch `main`, folder `/ (root)`).
 
-Mau warna sendiri? Isi `warna` (brand), `warnaLatar`, `warnaTeks` — kosongkan yang tidak diubah.
-Latar, garis, teks abu, dan versi gelap brand semuanya diturunkan otomatis dari tiga warna itu,
-jadi tidak ada yang perlu disetel manual.
+## Catatan
 
-Setelah mengubah warna, jalankan `node check.mjs`. Pemeriksa itu menghitung kontras tiap palet
-dan menolak kombinasi yang bikin teks susah dibaca.
+Isi halaman demo ini adalah contoh: teks berpenanda `GANTI`, angka statistik, testimoni, dan kotak
+foto masih placeholder. Yang benar-benar jadi bagian proyek: struktur halaman, sistem warna,
+perilaku di layar kecil, dan pemeriksanya.
 
-## Deploy gratis (GitHub Pages)
-
-Repo → Settings → Pages → Branch `main` → folder `/ (root)` → Save.
-Alamat jadi `https://<user>.github.io/<repo>/`. Custom domain: tambahkan file `CNAME` berisi `namausaha.com`.
-
-## Cara menjual ini (yang realistis)
-
-Kode statis tidak bisa dijual eksklusif — sekali publik, bisa di-clone. Jadi jual **hasil dan jasa**, bukan filenya:
-
-- **Rp 300–700rb**: website jadi untuk satu usaha (isi konten + foto + pasang di hosting/domain mereka).
-- **Rp 150–250rb**: versi template, pembeli isi sendiri, kamu bantu sekali revisi.
-- **Rp 50–100rb/bulan**: jasa update (ganti promo, foto baru, jam buka).
-
-Cara dapat pembeli pertama: ambil 5 usaha di sekitar yang belum punya website, buatkan versi jadinya
-memakai data publik mereka (nama, alamat, jam buka dari Google Maps), lalu chat WhatsApp dengan link
-demo-nya. Satu yang dibayar sudah menutup biaya domain setahun.
-
-Sebelum kirim demo ke calon pembeli:
-- ganti semua penanda `GANTI`,
-- pakai foto asli (minta ke pemilik) — jangan foto stok,
-- jangan tampilkan angka/testimoni karangan,
-- cek buka di HP, bukan cuma laptop.
-
-## Sebelum dijual sebagai repo publik
-
-Kalau mau tetap bisa dijual berulang, jadikan repo **private** dan kirim file lewat ZIP.
-Kalau dipublikasikan, anggap saja ini portofolio + alat demo; nilai jualnya ada di jasa pemasangan.
-
-## Yang belum ada (sengaja)
-
-Blog, form kontak dengan email server, halaman admin, multi-bahasa, animasi berat, keranjang belanja.
-Semua itu menambah biaya dan titik rusak; tambahkan hanya kalau pembeli membayarnya.
+Lisensi MIT — lihat [LICENSE](LICENSE).
